@@ -1,0 +1,83 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --background: #000000;
+    --foreground: #FFFFFF;
+    --card: #181818;
+    --card-surface: #1F1F1F;
+    --border: #272727;
+    --border-accent: #313131;
+    --muted: #A5A5A5;
+  }
+
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-geist-sans), sans-serif;
+    overflow-x: hidden;
+  }
+
+  /* Rule B1: Never use italic fonts anywhere in the interface */
+  * {
+    font-style: normal !important;
+  }
+
+  /* Rule B1: No orphaned words */
+  h1, h2, h3, h4, h5, h6 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+}
+
+/* Custom sleek scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #000000;
+}
+::-webkit-scrollbar-thumb {
+  background: #272727;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #313131;
+}
+
+/* Custom range slider styling */
+input[type="range"] {
+  accent-color: #FFFFFF;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Custom fluid transition easing per Rule B7 */
+.fluid-transition {
+  transition: all 700ms cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee 35s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}

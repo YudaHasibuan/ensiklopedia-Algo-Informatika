@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AlgoLab – Konsep Desain Universal (Usia 20 - Dewasa/Praktisi)</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      background-color: #0B0F17;
+      color: #F8FAFC;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Inter', Helvetica, Arial, sans-serif;
+      padding: 40px 24px;
+      line-height: 1.6;
+    }
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    header {
+      text-align: center;
+      margin-bottom: 48px;
+    }
+    h1 {
+      font-size: 2.6rem;
+      background: linear-gradient(135deg, #10B981, #38BDF8, #818CF8);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 12px;
+    }
+    p.subtitle {
+      color: #94A3B8;
+      font-size: 1.15rem;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    .banner-recommendation {
+      background: rgba(16, 185, 129, 0.1);
+      border: 1px solid #10B981;
+      border-radius: 14px;
+      padding: 16px 24px;
+      margin-bottom: 36px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .banner-icon {
+      font-size: 1.8rem;
+    }
+    .banner-text h3 {
+      color: #34D399;
+      font-size: 1.1rem;
+      margin-bottom: 4px;
+    }
+    .banner-text p {
+      color: #CBD5E1;
+      font-size: 0.95rem;
+    }
+    .card {
+      background: #111827;
+      border: 1px solid #1F2937;
+      border-radius: 16px;
+      padding: 24px;
+      margin-bottom: 40px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+    }
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .card-title {
+      font-size: 1.35rem;
+      color: #F9FAFB;
+      font-weight: 600;
+    }
+    .badge {
+      display: inline-block;
+      padding: 5px 14px;
+      border-radius: 9999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+    .badge-universal {
+      background: rgba(56, 189, 248, 0.15);
+      color: #38BDF8;
+      border: 1px solid #0284C7;
+    }
+    .img-wrapper {
+      width: 100%;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid #374151;
+      background: #030712;
+      margin-bottom: 16px;
+    }
+    .img-wrapper img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+      margin-top: 14px;
+    }
+    .feature-box {
+      background: #1F2937;
+      padding: 14px 18px;
+      border-radius: 10px;
+      border-left: 4px solid #10B981;
+    }
+    .feature-box h4 {
+      color: #F9FAFB;
+      font-size: 0.95rem;
+      margin-bottom: 4px;
+    }
+    .feature-box p {
+      color: #9CA3AF;
+      font-size: 0.85rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>AlgoLab – Desain Universal Ramah Pengguna</h1>
+      <p class="subtitle">
+        Dirancang proporsional untuk seluruh rentang usia: mahasiswa 20 tahun, pembelajar mandiri 25 tahun, dosen 40 tahun, hingga praktisi data profesional.
+      </p>
+    </header>
+
+    <div class="banner-recommendation">
+      <div class="banner-icon">🎯</div>
+      <div class="banner-text">
+        <h3>Filosofi Desain "Universal Professional-Friendly"</h3>
+        <p>
+          Tidak kekanak-kanakan (tanpa kartun berlebihan) dan tidak intimidatif (tanpa pendaran neon laser cyberpunk). Tampilan bersih, tipografi sangat jelas, informasi terstruktur rapi, dan kontrol simulasi mudah digunakan oleh siapa saja.
+        </p>
+      </div>
+    </div>
+
+    <!-- CARD 1: UNIVERSAL LANDING -->
+    <div class="card">
+      <div class="card-header">
+        <h2 class="card-title">1. Beranda Utama (Universal Educational Landing Page)</h2>
+        <span class="badge badge-universal">Eksplorasi Matang & Jelas</span>
+      </div>
+      <div class="img-wrapper">
+        <img src="06_universal_landing.jpg" alt="Universal Landing Page Mockup">
+      </div>
+      <div class="features-grid">
+        <div class="feature-box">
+          <h4>Tipografi & Headline Matang</h4>
+          <p>Kalimat pembuka lugas: "Platform Simulasi & Pembelajaran Algoritma Informatika" dengan bilah pencarian & filter topik.</p>
+        </div>
+        <div class="feature-box">
+          <h4>Kartu Domain Terstruktur</h4>
+          <p>Menampilkan badge jelas (Navigasi, Analisis, AI, Bahasa, Prediksi), estimasi jam belajar, dan contoh metode di dalamnya.</p>
+        </div>
+        <div class="feature-box">
+          <h4>Live Mini-Simulator</h4>
+          <p>Preview interaktif graf Dijkstra langsung di layar hero untuk mengundang rasa ingin tahu mahasiswa dan dosen.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- CARD 2: UNIVERSAL WORKSPACE -->
+    <div class="card">
+      <div class="card-header">
+        <h2 class="card-title">2. Workspace Simulasi (A* Pathfinding & Spasial)</h2>
+        <span class="badge badge-universal">Workspace Simulasi Bersih & Presisi</span>
+      </div>
+      <div class="img-wrapper">
+        <img src="07_universal_workspace.jpg" alt="Universal Simulation Workspace Mockup">
+      </div>
+      <div class="features-grid">
+        <div class="feature-box">
+          <h4>Kanvas Grid dengan Legenda Jelas</h4>
+          <p>Setiap sel memiliki koordinat rapi, titik Mulai (S) hijau, Tujuan (G) merah koral, rintangan abu-abu, dan jalur kuning terarah.</p>
+        </div>
+        <div class="feature-box">
+          <h4>Tab Inspector Terorganisir</h4>
+          <p>Memisahkan "Penjelasan Langkah", "Formula & Kode", serta "Parameter" agar pengguna tidak kewalahan melihat semua data sekaligus.</p>
+        </div>
+        <div class="feature-box">
+          <h4>Pemutar Media Standar & Familiar</h4>
+          <p>Tombol Play/Pause empuk, penunjuk waktu/langkah (0:14 / 0:42), scrubber timeline geser bebas, dan pengatur kecepatan (0.5x, 1x, 2x).</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</body>
+</html>
