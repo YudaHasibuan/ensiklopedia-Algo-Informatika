@@ -10,11 +10,14 @@ import {
   Sparkles,
   CheckCircle2,
   XCircle,
+  PlaySquare,
+  ExternalLink,
 } from 'lucide-react';
 import type { AlgorithmModule, BaseStepState } from '@/types/algorithm';
+import { YOUTUBE_REFERENCES } from '@/lib/algorithms/youtubeReferences';
 import { FLUID_EASE } from '@/components/MotionPrimitives';
 
-type InspectorTab = 'steps' | 'code' | 'history' | 'quiz';
+type InspectorTab = 'steps' | 'code' | 'history' | 'quiz' | 'video';
 
 interface InspectorPanelProps {
   module: AlgorithmModule<any, any>;
@@ -40,6 +43,7 @@ export function InspectorPanel({
     { id: 'code', label: 'Pseudocode', icon: Code2 },
     { id: 'history', label: 'Sejarah & Alur', icon: History },
     { id: 'quiz', label: `Kuis (${module.quizzes.length})`, icon: HelpCircle },
+    { id: 'video', label: 'Video', icon: PlaySquare },
   ];
 
   const handleSelectQuiz = (qId: string, optionIdx: number) => {
@@ -210,6 +214,37 @@ export function InspectorPanel({
                   <li key={idx}>{useCase}</li>
                 ))}
               </ul>
+            </div>
+          </div>
+        )}
+
+        {/* TAB 5: VIDEO REFERENSI YOUTUBE */}
+        {activeTab === 'video' && (
+          <div className="space-y-4">
+            <div className="text-xs text-[#A5A5A5]">
+              Referensi video belajar <strong className="text-white">{module.shortName}</strong> di YouTube untuk memperdalam konsep dan perhitungan manual:
+            </div>
+            <div className="space-y-2.5">
+              {(module.youtubeReferences ?? YOUTUBE_REFERENCES[module.id] ?? []).map((yt, idx) => (
+                <a
+                  key={idx}
+                  href={yt.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center justify-between gap-3 rounded-xl border border-[#272727] bg-[#1F1F1F] p-3.5 transition-colors hover:border-[#38BDF8]/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#38BDF8]"
+                >
+                  <div className="flex items-center gap-3 min-w-0">
+                    <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-rose-500/15 border border-rose-500/30">
+                      <PlaySquare className="h-4 w-4 text-rose-400" />
+                    </div>
+                    <div className="min-w-0">
+                      <div className="text-xs font-semibold text-white truncate">{yt.title}</div>
+                      <div className="text-xs text-[#A5A5A5] truncate mt-0.5">{yt.channel}</div>
+                    </div>
+                  </div>
+                  <ExternalLink className="h-4 w-4 shrink-0 text-[#A5A5A5]" />
+                </a>
+              ))}
             </div>
           </div>
         )}

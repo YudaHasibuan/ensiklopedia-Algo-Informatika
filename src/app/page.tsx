@@ -9,6 +9,7 @@ import { BentoDomainGrid } from '@/components/BentoDomainGrid';
 import { HeroArchitecturalGrid } from '@/components/HeroArchitecturalGrid';
 import { TaglineReveal } from '@/components/TaglineReveal';
 import { FluidReveal, HeroReveal, FluidCard, FLUID_EASE } from '@/components/MotionPrimitives';
+import { HeroCockpitTilt } from '@/components/HeroCockpitTilt';
 import { allAlgorithms, DOMAIN_METADATA } from '@/lib/algorithms';
 import {
   Search,
@@ -341,12 +342,12 @@ export default function Home() {
             </HeroReveal>
           </div>
 
-          {/* Hero Visual: Cockpit Showcase with Domain Accent Rim (Option 4) */}
-          <HeroReveal delay={0.44} yOffset={48} className="max-w-[860px] mx-auto px-4 sm:px-6 mt-16 relative z-10">
-            <div className="relative overflow-hidden rounded-2xl border border-[#272727] bg-[#181818] p-4 sm:p-6 shadow-2xl hover:border-[#38BDF8]/40 transition-colors duration-700 ease-[cubic-bezier(0.32,0.72,0,1)]">
+          {/* Hero Visual: Cockpit Showcase with 3D Scroll Tilt + Glow & Domain Accent Rim */}
+          <HeroCockpitTilt className="max-w-[860px] mx-auto px-4 sm:px-6 mt-16 relative z-10">
+            <div className="font-sim-ui relative overflow-hidden rounded-2xl border border-[#272727] bg-[#181818] p-4 sm:p-6 shadow-[0_30px_80px_rgba(56,189,248,0.12)] hover:border-[#38BDF8]/45 transition-colors duration-700 ease-[cubic-bezier(0.32,0.72,0,1)]">
               {/* Top Domain Accent Rim */}
               <div
-                className="pointer-events-none absolute top-0 left-10 right-10 h-[2px] opacity-85"
+                className="pointer-events-none absolute top-0 left-10 right-10 h-[2px] opacity-90"
                 style={{
                   background: 'linear-gradient(to right, transparent, #38BDF8, transparent)',
                 }}
@@ -363,7 +364,7 @@ export default function Home() {
                 </div>
                 <div className="flex items-center gap-3">
                   <span className="text-xs font-mono text-[#A5A5A5] hidden sm:inline">
-                    Interaktif langsung
+                    3D Isometric Interaktif
                   </span>
                   <Link
                     href="/simulate/a-star"
@@ -374,10 +375,10 @@ export default function Home() {
                 </div>
               </div>
 
-              {/* Live Interactive Dijkstra Mini Simulator */}
+              {/* Live Interactive 3D Dijkstra Mini Simulator */}
               <MiniSimulatorHero />
             </div>
-          </HeroReveal>
+          </HeroCockpitTilt>
         </section>
 
         {/* ========================================================================= */}
@@ -397,7 +398,7 @@ export default function Home() {
         {/* ========================================================================= */}
         {/* 3. MANDATORY B11 TAGLINE REVEAL SECTION */}
         {/* ========================================================================= */}
-        <TaglineReveal phrase="Setiap baris kode dan rumus abstrak menjadi mudah dipahami saat Anda dapat melihat dan mengendalikannya langsung langkah demi langkah." />
+        <TaglineReveal phrase="Berhenti menghafal rumus buta. Bedah logika setiap algoritma lewat visualisasi tiga dimensi yang bisa Anda kendalikan sendiri." />
 
         {/* ========================================================================= */}
         {/* 4. BENEFITS SECTION (Outcome-Driven with Domain Accent Highlights) */}
@@ -422,6 +423,7 @@ export default function Home() {
                 return (
                   <FluidCard
                     key={idx}
+                    index={idx}
                     delay={idx * 0.08}
                     className="group rounded-2xl border border-[#272727] bg-[#1F1F1F] p-6 transition-colors duration-700 ease-[cubic-bezier(0.32,0.72,0,1)] hover:shadow-xl"
                     onMouseEnter={(e) => {
@@ -474,6 +476,7 @@ export default function Home() {
               {workflowSteps.map((wf, idx) => (
                 <FluidCard
                   key={idx}
+                  index={idx}
                   delay={idx * 0.1}
                   className="rounded-2xl border border-[#272727] bg-[#181818] p-6 flex flex-col justify-between transition-colors duration-700 ease-[cubic-bezier(0.32,0.72,0,1)] hover:border-[#313131]"
                 >
@@ -633,18 +636,20 @@ export default function Home() {
                           }}
                         >
                           <div>
-                            <div className="flex items-center justify-between mb-2">
+                            <div className="flex items-center justify-between gap-3 mb-3">
                               <span
-                                className="rounded-full px-2 py-0.5 text-xs font-mono border"
+                                className="rounded-full px-2.5 py-0.5 text-xs font-mono border truncate"
                                 style={{
                                   color: domainStyle.color,
                                   backgroundColor: domainStyle.bg,
                                   borderColor: domainStyle.border,
                                 }}
                               >
-                                {domain.name}
+                                {domain.badgeLabel}
                               </span>
-                              <span className="text-xs text-[#7A7A7A] font-mono">{algo.estimatedTimeMinutes} menit</span>
+                              <span className="text-xs text-[#A5A5A5] font-mono shrink-0 whitespace-nowrap">
+                                {algo.estimatedTimeMinutes} menit
+                              </span>
                             </div>
                             <h3 className="text-sm font-bold text-white group-hover:text-white transition-colors text-wrap-balance">
                               {algo.name}
@@ -694,6 +699,7 @@ export default function Home() {
               {learningPaths.map((path, idx) => (
                 <FluidCard
                   key={idx}
+                  index={idx}
                   delay={idx * 0.08}
                   className="rounded-2xl border border-[#272727] bg-[#181818] p-6 flex flex-col justify-between transition-colors duration-700 ease-[cubic-bezier(0.32,0.72,0,1)] hover:shadow-xl"
                   onMouseEnter={(e) => {

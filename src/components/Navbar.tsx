@@ -40,10 +40,35 @@ export function Navbar() {
       <div className="w-full max-w-[860px] pointer-events-auto">
         {/* Rule B7: Fluid Island Nav detached glass pill */}
         <nav className="relative flex items-center justify-between rounded-full border border-[#272727] bg-[#181818]/90 px-5 py-2.5 backdrop-blur-2xl transition-all duration-700 ease-[cubic-bezier(0.32,0.72,0,1)] shadow-2xl shadow-black/80">
-          {/* Left: Brand Logo */}
-          <Link href="/" className="flex items-center gap-2.5">
-            <div className="flex h-8 w-8 items-center justify-center rounded-full bg-[#272727] border border-[#38BDF8]/40 shadow-[0_0_10px_rgba(56,189,248,0.2)]">
-              <span className="font-mono text-xs font-bold text-white">AL</span>
+          {/* Left: Brand Logo (IsoCube) */}
+          <Link href="/" className="flex items-center gap-2.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#38BDF8] rounded-full">
+            <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#000000] border border-[#272727] shadow-[0_0_12px_rgba(56,189,248,0.18)]">
+              <svg viewBox="0 0 28 28" className="h-5 w-5" aria-hidden="true">
+                <polygon
+                  points="14,3 24,8.5 14,14 4,8.5"
+                  fill="none"
+                  stroke="#38BDF8"
+                  strokeWidth="1.8"
+                  strokeLinejoin="round"
+                />
+                <polygon
+                  points="4,8.5 14,14 14,25 4,19.5"
+                  fill="#10B981"
+                  fillOpacity="0.24"
+                  stroke="#10B981"
+                  strokeWidth="1.6"
+                  strokeLinejoin="round"
+                />
+                <polygon
+                  points="24,8.5 14,14 14,25 24,19.5"
+                  fill="#6366F1"
+                  fillOpacity="0.24"
+                  stroke="#6366F1"
+                  strokeWidth="1.6"
+                  strokeLinejoin="round"
+                />
+                <circle cx="14" cy="14" r="2.2" fill="#FFFFFF" />
+              </svg>
             </div>
             <div className="flex items-center gap-2">
               <span className="text-sm font-semibold tracking-tight text-white">

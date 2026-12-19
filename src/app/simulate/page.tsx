@@ -177,25 +177,25 @@ export default function SimulateCatalogPage() {
                   className="flex flex-col justify-between rounded-2xl border border-gray-800 bg-[#111827] p-5 shadow-lg transition-all duration-300 hover:-translate-y-1 hover:border-gray-700 hover:shadow-2xl"
                 >
                   <div>
-                    {/* Top Row: Domain Badge & Difficulty */}
-                    <div className="flex items-center justify-between gap-2 mb-3">
-                      <div className="flex items-center gap-1.5">
-                        <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-gray-800 border border-gray-700">
+                    {/* Top Row: Domain Badge & Estimated Time */}
+                    <div className="flex items-center justify-between gap-3 mb-3">
+                      <div className="flex items-center gap-2 min-w-0">
+                        <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[#1F1F1F] border border-[#272727]">
                           {getDomainIcon(algo.domain)}
                         </div>
                         <span
-                          className="rounded-full px-2.5 py-0.5 text-xs font-semibold border"
+                          className="rounded-full px-2.5 py-0.5 text-xs font-semibold border font-mono truncate"
                           style={{
                             backgroundColor: `${domain.colorHex}15`,
                             color: domain.colorHex,
                             borderColor: `${domain.colorHex}30`,
                           }}
                         >
-                          {domain.name}
+                          {domain.badgeLabel}
                         </span>
                       </div>
-                      <div className="flex items-center gap-1 text-[11px] text-gray-400">
-                        <Clock className="h-3 w-3 text-gray-500" />
+                      <div className="flex items-center gap-1.5 text-xs text-[#A5A5A5] font-mono shrink-0 whitespace-nowrap">
+                        <Clock className="h-3.5 w-3.5 text-[#7A7A7A]" />
                         <span>{algo.estimatedTimeMinutes} menit</span>
                       </div>
                     </div>

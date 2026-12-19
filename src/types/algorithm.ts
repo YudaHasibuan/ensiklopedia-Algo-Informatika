@@ -61,6 +61,12 @@ export interface BaseStepState {
   isTerminal?: boolean;
 }
 
+export interface YouTubeReference {
+  title: string;
+  channel: string;
+  url: string;
+}
+
 export interface AlgorithmModule<P, S extends BaseStepState> {
   id: string;
   name: string;
@@ -73,6 +79,7 @@ export interface AlgorithmModule<P, S extends BaseStepState> {
   description: DescriptionMetadata;
   pseudocode: PseudocodeLine[];
   quizzes: QuizQuestion[];
+  youtubeReferences?: YouTubeReference[];
   defaultParams: P;
   generateSteps: (params: P) => S[];
 }

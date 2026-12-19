@@ -1,14 +1,14 @@
 'use client';
 
 import React, { useRef } from 'react';
-import { motion, useScroll, useTransform } from 'framer-motion';
+import { motion, useScroll, useTransform, type MotionValue } from 'framer-motion';
 
 interface TaglineRevealProps {
   phrase?: string;
 }
 
 export function TaglineReveal({
-  phrase = 'Setiap baris kode dan rumus abstrak menjadi mudah dipahami saat Anda dapat melihat dan mengendalikannya langsung langkah demi langkah.',
+  phrase = 'Berhenti menghafal rumus buta. Bedah logika setiap algoritma lewat visualisasi tiga dimensi yang bisa Anda kendalikan sendiri.',
 }: TaglineRevealProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({
@@ -30,7 +30,12 @@ export function TaglineReveal({
         {words.map((word, i) => {
           const start = i / words.length;
           const end = start + 1 / words.length;
-          return <Word key={i} word={word} progress={scrollYProgress} range={[start, end]} />;
+          return (
+            <React.Fragment key={i}>
+              <Word word={word} progress={scrollYProgress} range={[start, end]} />
+              {i < words.length - 1 ? ' ' : ''}
+            </React.Fragment>
+          );
         })}
       </h2>
     </section>
@@ -43,14 +48,14 @@ function Word({
   range,
 }: {
   word: string;
-  progress: any;
+  progress: MotionValue<number>;
   range: [number, number];
 }) {
   const opacity = useTransform(progress, range, [0.25, 1.0]);
   const color = useTransform(progress, range, ['#525252', '#FFFFFF']);
 
   return (
-    <span className="inline-block mr-2.5 my-1">
+    <span className="inline-block my-1">
       <motion.span
         style={{ opacity, color }}
         className="transition-colors duration-700 ease-[cubic-bezier(0.32,0.72,0,1)]"

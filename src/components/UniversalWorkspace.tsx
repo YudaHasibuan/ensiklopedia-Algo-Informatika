@@ -64,7 +64,7 @@ export function UniversalWorkspace({ algorithmId }: UniversalWorkspaceProps) {
   const currentStep = steps[currentStepIndex] ?? steps[0];
 
   return (
-    <div className="flex flex-col min-h-screen bg-[#000000] text-white pt-24 sm:pt-28">
+    <div className="flex flex-col min-h-screen bg-[#000000] text-white pt-24 sm:pt-28 font-sim-ui">
       {/* Top Workspace Subheader */}
       <header className="border-y border-[#272727] bg-[#181818] px-4 py-3 sm:px-6">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-4">

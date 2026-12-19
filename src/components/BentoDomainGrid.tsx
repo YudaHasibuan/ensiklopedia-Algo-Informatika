@@ -2,10 +2,9 @@
 
 import React from 'react';
 import Link from 'next/link';
-import { motion } from 'framer-motion';
 import { Compass, Database, Cpu, MessageSquare, TrendingUp, Scale, Eye, ArrowRight, Clock, Award } from 'lucide-react';
 import { DOMAIN_METADATA } from '@/lib/algorithms';
-import { FLUID_EASE, FluidReveal } from '@/components/MotionPrimitives';
+import { FluidCard, FluidReveal } from '@/components/MotionPrimitives';
 
 interface DomainCardProps {
   id: keyof typeof DOMAIN_METADATA;
@@ -131,19 +130,15 @@ export function BentoDomainGrid() {
         </div>
       </FluidReveal>
 
-      {/* Grid: 5 Domain Cards with Distinct Functional Colors */}
-      <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      {/* Grid: 7 Domain Cards with 3D Depth Parallax */}
+      <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3" style={{ perspective: 1100 }}>
         {DOMAIN_CARDS_DATA.map((card, idx) => {
           const meta = DOMAIN_METADATA[card.id];
           return (
-            <motion.div
+            <FluidCard
               key={card.id}
-              initial={{ opacity: 0, y: 48, filter: 'blur(10px)' }}
-              whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-              viewport={{ once: true, amount: 0.12 }}
-              transition={{ duration: 0.85, delay: idx * 0.08, ease: FLUID_EASE }}
-              whileHover={{ y: -4, transition: { duration: 0.3, ease: FLUID_EASE } }}
-              whileTap={{ scale: 0.98, transition: { duration: 0.15, ease: FLUID_EASE } }}
+              index={idx}
+              delay={idx * 0.06}
               className="group relative flex flex-col justify-between rounded-2xl border border-[#272727] bg-[#181818] p-6 transition-colors duration-700 ease-[cubic-bezier(0.32,0.72,0,1)] hover:shadow-xl"
               style={{
                 boxShadow: '0 4px 20px rgba(0,0,0,0.5)',
@@ -234,7 +229,7 @@ export function BentoDomainGrid() {
                   <ArrowRight className="h-3.5 w-3.5" />
                 </Link>
               </div>
-            </motion.div>
+            </FluidCard>
           );
         })}
       </div>

@@ -1,7 +1,7 @@
 'use client';
 
-import React from 'react';
-import { motion, type HTMLMotionProps } from 'framer-motion';
+import React, { useRef } from 'react';
+import { motion, useScroll, useTransform, type HTMLMotionProps } from 'framer-motion';
 
 /**
  * Curated fluid dynamics easing curve per skill.md (Rule B7).
@@ -17,32 +17,38 @@ interface FluidRevealProps extends HTMLMotionProps<'div'> {
 }
 
 /**
- * Scroll-triggered reveal implementing Rule B7:
- * translate-y-16 blur-md opacity-0 -> translate-y-0 blur-0 opacity-100 over >= 800ms.
+ * Scroll-linked background layer reveal (3D Depth Parallax):
+ * Headers and section intros glide gently in the back layer while cards surge forward.
  */
 export function FluidReveal({
   children,
   delay = 0,
   duration = 0.85,
-  yOffset = 64,
+  yOffset = 28,
   className = '',
   ...props
 }: FluidRevealProps) {
+  const ref = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: ref,
+    offset: ['start 95%', 'center 75%'],
+  });
+
+  const y = useTransform(scrollYProgress, [0, 1], [yOffset, 0]);
+  const scale = useTransform(scrollYProgress, [0, 1], [0.96, 1]);
+  const opacity = useTransform(scrollYProgress, [0, 0.4, 1], [0.25, 0.75, 1]);
+
   return (
-    <motion.div
-      initial={{ opacity: 0, y: yOffset, filter: 'blur(12px)' }}
-      whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-      viewport={{ once: true, amount: 0.12 }}
-      transition={{
-        duration,
-        delay,
-        ease: FLUID_EASE,
-      }}
-      className={className}
-      {...props}
-    >
-      {children}
-    </motion.div>
+    <div ref={ref} style={{ perspective: 1100 }} className="w-full">
+      <motion.div
+        style={{ y, scale, opacity, transformStyle: 'preserve-3d' }}
+        transition={{ duration, delay, ease: FLUID_EASE }}
+        className={`will-change-transform ${className}`}
+        {...props}
+      >
+        {children}
+      </motion.div>
+    </div>
   );
 }
 
@@ -77,35 +83,52 @@ export function HeroReveal({
 interface FluidCardProps extends HTMLMotionProps<'div'> {
   children: React.ReactNode;
   delay?: number;
+  index?: number;
   className?: string;
 }
 
 /**
- * Interactive card with Rule B7 scroll reveal + Rule B9 hover/active physics.
+ * 3D Depth Parallax card (Option 2):
+ * Travels from translateZ(-60px) -> 0px with layered vertical parallax speed
+ * faster than the background header, plus hover/tap physics.
  */
 export function FluidCard({
   children,
   delay = 0,
+  index = 0,
   className = '',
   ...props
 }: FluidCardProps) {
+  const ref = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: ref,
+    offset: ['start 96%', 'center 72%'],
+  });
+
+  const depthSpeed = 36 + (index % 3) * 14;
+  const y = useTransform(scrollYProgress, [0, 1], [depthSpeed, 0]);
+  const z = useTransform(scrollYProgress, [0, 1], [-60, 0]);
+  const scale = useTransform(scrollYProgress, [0, 1], [0.9, 1]);
+  const opacity = useTransform(scrollYProgress, [0, 0.35, 1], [0.2, 0.75, 1]);
+
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 48, filter: 'blur(10px)' }}
-      whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-      viewport={{ once: true, amount: 0.12 }}
-      whileHover={{ y: -4, transition: { duration: 0.3, ease: FLUID_EASE } }}
-      whileTap={{ scale: 0.98, transition: { duration: 0.15, ease: FLUID_EASE } }}
-      transition={{
-        duration: 0.85,
-        delay,
-        ease: FLUID_EASE,
-      }}
-      className={className}
-      {...props}
-    >
-      {children}
-    </motion.div>
+    <div ref={ref} style={{ perspective: 1000 }} className="h-full">
+      <motion.div
+        style={{
+          y,
+          z,
+          scale,
+          opacity,
+          transformStyle: 'preserve-3d',
+        }}
+        whileHover={{ y: -4, transition: { duration: 0.25, ease: FLUID_EASE } }}
+        whileTap={{ scale: 0.98, transition: { duration: 0.15, ease: FLUID_EASE } }}
+        transition={{ duration: 0.85, delay, ease: FLUID_EASE }}
+        className={`h-full will-change-transform ${className}`}
+        {...props}
+      >
+        {children}
+      </motion.div>
+    </div>
   );
 }
-
